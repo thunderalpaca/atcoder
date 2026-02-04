@@ -7,12 +7,13 @@ fn main() {
     if (n%2)>0{
         return;
     }
-    if (n==2){
-        println!("()");
-        return;
-    }
+    // if (n==2){
+    //     println!("()");
+    //     return;
+    // }
     let mut i= 0b1;
     while i < 2_i32.pow(n as u32 - 2){
+        println!("AA");
         let mut nest = 0b0;
         let mut j = 0b0;
         'nestcount: while j < n{

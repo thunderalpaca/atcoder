@@ -1,3 +1,7 @@
+use proconio::input;
 fn main() {
-    println!("Hello, world!");
+    input! {
+        s:String
+    }
+    println!("{}",s);
 }
