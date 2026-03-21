@@ -28,7 +28,7 @@ fn main() {
 
     fn tansaku(s: usize,road: &Vec<Vec<usize>>) -> Vec<usize> { 
         println!{""};
-       let mut deadend: Vec<Vec<usize>> = vec![vec![]];
+        let mut deadend: Vec<Vec<usize>> = vec![vec![]];
         let mut path: Vec<usize> = vec![s]; 
         'end: loop{
             let mut i:usize = 0;
