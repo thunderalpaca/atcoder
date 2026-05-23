@@ -1,4 +1,4 @@
-use std::{char, collections::btree_map::IterMut, str::Chars, thread::ThreadId};
+use std::{char, cmp::Reverse, collections::BinaryHeap, iter::Rev, str::Chars};
 use proconio::input;
 fn main() {
     input! {
@@ -7,14 +7,26 @@ fn main() {
         s:String
     }
     let s: Chars<'_>  = s.chars();
+    let mut heap = BinaryHeap::new();
     let mut num:usize = 0;
     let mut item:char = 'a';
-    for j in (0..k).rev() {
-        num = tansaku(s.clone(),item,num,j);
-        item = s.clone().nth(num).unwrap();
-        num = num + 1;
-        print!("{}",item)
+    for (i,c) in s.enumerate() {
+        heap.push(Reverse((c,i)));
     }
+    println!("{:?}",heap);
+    for j in (0..k).rev() {
+        let mut heap = heap.clone();
+        loop{
+            let Reverse((c,i)) = heap.pop().unwrap();
+            //print!("{},{}",c,i);
+            if i <= n-k && i >= num{
+                num = j;
+                print!("{}",c);
+                break;
+            }
+        }
+    }
+    
     /*while k > j {
         let mut i: usize = (n-k)+(j+1);
         let mut item: char = 'z';
@@ -35,19 +47,19 @@ fn main() {
         j = j + 1;
     }*/
 
-    fn tansaku(s_chars:Chars<'_>,back:char,start:usize,end:usize) -> usize{
+    /*fn tansaku(s_chars:Chars<'_>,back:char,start:usize,end:usize) -> usize{
         let mut j: usize = 0;
         let mut top_alpha = 'z';
         for i in (start..s_chars.clone().count()-end).rev() {
             //println!("{},{},{}",s_chars.clone().nth(i).unwrap(),top_alpha,back);
-            if s_chars.clone().nth(i) < Some(top_alpha) /*&& s_chars.clone().nth(i) >= Some(back)*/ {
+            if s_chars.clone().nth(i).unwrap() < top_alpha /*&& s_chars.clone().nth(i) >= Some(back)*/ {
                 top_alpha = s_chars.clone().nth(i).unwrap();
                 j = i;
             }
-            else if s_chars.clone().nth(i) == Some(top_alpha) {
+            else if s_chars.clone().nth(i).unwrap() == top_alpha {
                 j = i;
             }
         }
         return j;
-    }
+    }*/
 }
