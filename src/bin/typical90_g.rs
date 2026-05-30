@@ -1,9 +1,9 @@
 use proconio::input;
 fn main() {
     input! {
-        n:i32,
+        n:usize,
         a:[i32;n],
-        q:i32,
+        q:usize,
         b:[i32;q]
     }
     let mut a:Vec<i32> = a.clone();
@@ -12,10 +12,21 @@ fn main() {
     for c in b {
         match a.binary_search(&c){
             Ok(index) => println!("{}",a[index]-c.abs()),
-            Err(e) => match e {
-                1.. => if (a[e-1]-c).abs() < (a[e]-c).abs(){println!("{}",(a[e-1]-c).abs())} else {println!("{}",(a[e]-c).abs())},
-                _ => println!("{}",(a[e]-c).abs())
-            }
+            Err(e) => 
+                if n > e && e > 0{
+                    if (a[e-1]-c).abs() < (a[e]-c).abs(){
+                            println!("{}",(a[e-1]-c).abs())
+                    }
+                    else {
+                            println!("{}",(a[e]-c).abs())
+                    }
+                } 
+                else if e >= n{
+                    println!("{}",(a[e-1]-c).abs())
+                }
+                else {
+                    println!("{}",(a[e]-c).abs())
+                }
         }
     }
 }
