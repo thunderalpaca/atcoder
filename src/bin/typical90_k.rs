@@ -9,27 +9,34 @@ fn main() {
     input! {
         n:usize,
         dcs:[(usize,usize,usize);n]
-        //締切,期間,報酬
     }
-    let xxx: Vec<(usize,usize,usize)> = vec![(0,0,0)].concat(dcs.clone().);
-    let dcs = dcs.clone().concat(xxx);
-    dcs.clone().sort_by(|(a0,a1,_),(b0,b1,_)|{(if a0<=a1{0} else{a0-a1}).cmp(&if b0<=b1{0} else{b0-b1})});
-    println!("{:?}",dcs);
-    let mut profit:Vec<Vec<usize>> = vec![vec![0;5000];5000];
-    for i in 1..n{
-        for j in 1..5000 {
-            if  j <= minus(dcs[i].0,dcs[i].1) && dcs[i].2 + profit[i][minus(dcs[i].0,dcs[i].1)] > profit[i-1][j]{
-                profit[i][j] = dcs[i].2;
-            }
-            else{
-                profit[i][j] = max(profit[i-1][j],profit[i][j-1])
-            }
-            
-            if profit[i][j] != profit[i][j-1]{
-                println!("{},{},{}",i,j,profit[i][j]);
+    let input: Vec<(usize,usize,usize)> = dcs;
+    let mut dcs: Vec<(usize,usize,usize)> = vec![(0,0,0)];
+    dcs.extend(input);
+    //dcs.sort_by(|(a0,a1,_),(b0,b1,_)|{(if a0<=a1{0} else{a0-a1}).cmp(&if b0<=b1{0} else{b0-b1}).then(a1.cmp(b1))});
+    dcs.sort_by(|(a0,a1,_),(b0,b1,_)|{a0.cmp(b0).then(b1.cmp(a1))});
+    //println!("{:?}",dcs);
+    let mut profit:Vec<Vec<usize>> = vec![vec![0;5001];5001];
+    for i in 1..n+1{
+        //let mut flag:bool = true;
+        if dcs[i].0 >= dcs[i].1{
+            for j in 1..5001 {
+                if j > dcs[i].1 && j <= dcs[i].0+1 && dcs[i].2 + profit[i-1][j-dcs[i].1] > profit[i-1][j]{
+                    profit[i][j] = dcs[i].2 + profit[i-1][j-dcs[i].1];
+                    //flag = false;
+                }
+                else {
+                    profit[i][j] = max(profit[i-1][j],profit[i][j-1]);
+                    //flag = true;
+                }
+                /*if profit[i][j] != profit[i][j-1]{
+                    if flag {println!("y:{},x:{},→↓p:{}→{}",i,j,profit[i][j-1],profit[i][j]);}
+                    else {println!("y:{},x:{},+=p:{}→{}",i,j,profit[i][j-1],profit[i][j]);}
+                }*/
             }
         }
+        //else {profit[i]=profit[i-1].clone();} 
         //println!("{:?}",profit[i]);
     }
-    println!("{}","end");
+    println!("{}",profit[n][5000]);
 }
