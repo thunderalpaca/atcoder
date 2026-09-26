@@ -25,7 +25,7 @@ fn main() {
     }
     let mut t: Vec<Vec<usize>> = vec![vec![];q];
     let mut grid: Vec<Vec<usize>> = vec![vec![0;2002];2002];
-    let mut net: Vec<Vec<bool>> = vec![vec![false;256];256];
+    let mut net: Vec<Vec<usize>> = vec![vec![];1];
     let mut max: usize = 0;
     for i in 0..q {
         input! {
@@ -53,6 +53,7 @@ fn main() {
             if paints.len() == 0 {
                 max = max + 1;
                 grid[t[i][1]][t[i][2]] = max;
+                net.push(vec![]);
                 println!("x{},y{},p{}",t[i][1],t[i][2],max);
             }
             else {
@@ -60,18 +61,28 @@ fn main() {
                 println!("x{},y{},p{:?}",t[i][1],t[i][2],paints);
                 for j in 0..paints.len()-1 {
                     for k in j+1..paints.len() {
-                        net[paints[j]][paints[k]] = true;
+                        let child:Vec<usize> = net[k].clone();
+                        net[j].push(k);
                         println!("j{},k{}",paints[j],paints[k]);
+                        for l in child {
+                            net[j].push(l);
+                            println!("j{},k{}",paints[j],l);
+                        }
                     }
                 }
             }
             
         }
         else if (grid[t[i][1]][t[i][2]] != 0) && (grid[t[i][3]][t[i][4]] != 0){
-            let mut hoge:(usize,usize) = (grid[t[i][1]][t[i][2]],grid[t[i][3]][t[i][4]]);
-
-            println!("0x{},y{},1x{},y{},0p{},1p{},net:{}",t[i][1],t[i][2],t[i][3],t[i][4],hoge.0,hoge.1,net[hoge.0][hoge.1]);
-            if hoge.0 == hoge.1 || net[hoge.0][hoge.1] || net[hoge.1][hoge.0]{
+            let mut hoge:(usize,usize);
+            if grid[t[i][1]][t[i][2]] <= grid[t[i][3]][t[i][4]] {
+                hoge = (grid[t[i][1]][t[i][2]],grid[t[i][3]][t[i][4]]);
+            }
+            else {
+                hoge = (grid[t[i][3]][t[i][4]],grid[t[i][1]][t[i][2]])
+            }
+            println!("0x{},y{},1x{},y{},0p{},1p{},net:{}",t[i][1],t[i][2],t[i][3],t[i][4],hoge.0,hoge.1,404);
+            if hoge.0 == hoge.1 || net[hoge.0].contains(&hoge.1){
                 //println!("Yes");
             }
             else {
