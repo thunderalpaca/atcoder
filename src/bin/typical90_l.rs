@@ -62,10 +62,10 @@ fn main() {
                 for j in 0..paints.len()-1 {
                     for k in j+1..paints.len() {
                         let child:Vec<usize> = net[k].clone();
-                        net[j].push(k);
+                        net[paints[j]].push(paints[k]);
                         println!("j{},k{}",paints[j],paints[k]);
                         for l in child {
-                            net[j].push(l);
+                            net[paints[j]].push(l);
                             println!("j{},k{}",paints[j],l);
                         }
                     }
