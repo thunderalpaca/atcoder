@@ -59,14 +59,19 @@ fn main() {
             else {
                 grid[t[i][1]][t[i][2]] = paints[0];
                 println!("x{},y{},p{:?}",t[i][1],t[i][2],paints);
-                for j in 0..paints.len()-1 {
-                    for k in j+1..paints.len() {
-                        let child:Vec<usize> = net[k].clone();
-                        net[paints[j]].push(paints[k]);
-                        println!("j{},k{}",paints[j],paints[k]);
-                        for l in child {
-                            net[paints[j]].push(l);
-                            println!("j{},k{}",paints[j],l);
+                for j in paints.clone() {
+                    for k in net[j].clone() {
+                        if !paints.contains(&k) {
+                            paints.push(k);
+                        }
+                    }
+                }
+                println!("1layer{:?}",paints);
+                for j in paints.clone() {
+                    for k in paints.clone() {
+                        if !net[j].contains(&k) && j != k{
+                            net[j].push(k);
+                            println!("j{},k{}",j,k)
                         }
                     }
                 }
@@ -75,18 +80,15 @@ fn main() {
         }
         else if (grid[t[i][1]][t[i][2]] != 0) && (grid[t[i][3]][t[i][4]] != 0){
             let mut hoge:(usize,usize);
-            if grid[t[i][1]][t[i][2]] <= grid[t[i][3]][t[i][4]] {
-                hoge = (grid[t[i][1]][t[i][2]],grid[t[i][3]][t[i][4]]);
-            }
-            else {
-                hoge = (grid[t[i][3]][t[i][4]],grid[t[i][1]][t[i][2]])
-            }
-            println!("0x{},y{},1x{},y{},0p{},1p{},net:{}",t[i][1],t[i][2],t[i][3],t[i][4],hoge.0,hoge.1,404);
-            if hoge.0 == hoge.1 || net[hoge.0].contains(&hoge.1){
+            hoge = (grid[t[i][1]][t[i][2]],grid[t[i][3]][t[i][4]]);
+            
+            if hoge.0 == hoge.1 || net[hoge.0].contains(&hoge.1) || net[hoge.1].contains(&hoge.0){
                 //println!("Yes");
+                println!("0x{},y{},1x{},y{},0p{},1p{},net:Yes",t[i][1],t[i][2],t[i][3],t[i][4],hoge.0,hoge.1);
             }
             else {
                 //println!("No")
+                println!("0x{},y{},1x{},y{},0p{},1p{},net:No",t[i][1],t[i][2],t[i][3],t[i][4],hoge.0,hoge.1);
             }
         }
         else {
