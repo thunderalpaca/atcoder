@@ -13,4 +13,10 @@ fn main() {
         roads[i.1].push((i.0,i.2));
     }
     
+    let mut time:Vec<usize> = vec![];
+    for i in 0..n {
+        for j in 0..roads[i].len() {
+            roads[i][j].0
+        }
+    }
 }
