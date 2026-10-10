@@ -12,11 +12,13 @@ fn main() {
         roads[i.0].push((i.1,i.2));
         roads[i.1].push((i.0,i.2));
     }
-    
-    let mut time:Vec<usize> = vec![];
-    for i in 0..n {
-        for j in 0..roads[i].len() {
-            roads[i][j].0
-        }
+    for i in 0..m {
+        roads[i].sort();
+    }
+
+    let mut townV:Vec<bool> = vec![true;0];
+    let mut townS:Vec<usize> = vec![0;n];
+    while true {
+        
     }
 }
