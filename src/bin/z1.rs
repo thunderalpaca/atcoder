@@ -1,8 +1,8 @@
 use std::{usize, vec};
 use num::{Complex,cast,traits::{Float, FloatConst, identities::{one,zero}}};
-use proconio::input;
 use std::time::Instant;
 use std::f64::consts::PI;
+use proconio::input;
 
 pub struct Fft<T> {
     n: usize,
